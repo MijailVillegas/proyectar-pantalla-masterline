@@ -1,0 +1,66 @@
+ /* Textura sutil de fondo inspirada en el póster original */
+        body {
+            background-color: #09090B;
+            background-image: 
+                radial-gradient(circle at 15% 10%, rgba(242, 101, 34, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(242, 101, 34, 0.12) 0%, transparent 45%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+        }
+
+        /* Estilo de cinta adhesiva/banner inclinado como en el afiche */
+        .banner-tape-1 {
+            transform: rotate(-1.2deg);
+            box-shadow: 0 10px 25px -5px rgba(242, 101, 34, 0.4);
+        }
+        .banner-tape-2 {
+            transform: rotate(0.8deg);
+            box-shadow: 0 10px 25px -5px rgba(242, 101, 34, 0.4);
+        }
+
+        /* Animación de pulso suave */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            70% { transform: scale(1.15); opacity: 0; }
+            100% { transform: scale(0.95); opacity: 0; }
+        }
+        .animate-pulse-ring::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: inherit;
+            border: 2px solid #F26522;
+            animation: pulse-ring 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+        }
+
+        /* Transiciones suaves de tarjetas */
+        .step-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .step-card.completed {
+            border-color: rgba(242, 101, 34, 0.55);
+            background: linear-gradient(145deg, #16161B 0%, #1E1510 100%);
+        }
+
+        /* Estilos del Tour Guiado estilo Driver.js */
+        #driverSpotlight {
+            position: fixed;
+            z-index: 90;
+            pointer-events: none;
+            border-radius: 16px;
+            box-shadow: 0 0 0 9999px rgba(5, 5, 8, 0.84), 0 0 28px rgba(242, 101, 34, 0.65);
+            border: 2px solid #F26522;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        #driverPopover {
+            position: fixed;
+            z-index: 100;
+            transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .driver-active-target {
+            position: relative;
+            z-index: 95 !important;
+        }
